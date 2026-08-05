@@ -1,0 +1,296 @@
+[
+  {
+    "name": "exp0_control_150k_steps",
+    "kwargs": {
+      "learning_rate": 0.0001,
+      "buffer_size": 1000000,
+      "learning_starts": 100,
+      "batch_size": 32,
+      "tau": 1.0,
+      "gamma": 0.99,
+      "train_freq": 4,
+      "gradient_steps": 1,
+      "target_update_interval": 10000,
+      "exploration_fraction": 0.1,
+      "exploration_initial_eps": 1.0,
+      "exploration_final_eps": 0.05,
+      "policy_kwargs": null
+    },
+    "total_timesteps": 150000,
+    "n_eval_episodes": 20,
+    "mean_reward": -105.53299820000002,
+    "std_reward": 36.77973256820854,
+    "train_time_s": 173.44615721702576,
+    "change": {},
+    "kept": true
+  },
+  {
+    "name": "exp1_target_update_interval_250",
+    "kwargs": {
+      "learning_rate": 0.0001,
+      "buffer_size": 1000000,
+      "learning_starts": 100,
+      "batch_size": 32,
+      "tau": 1.0,
+      "gamma": 0.99,
+      "train_freq": 4,
+      "gradient_steps": 1,
+      "target_update_interval": 250,
+      "exploration_fraction": 0.1,
+      "exploration_initial_eps": 1.0,
+      "exploration_final_eps": 0.05,
+      "policy_kwargs": null
+    },
+    "total_timesteps": 150000,
+    "n_eval_episodes": 20,
+    "mean_reward": 10.49866805,
+    "std_reward": 97.96535418190336,
+    "train_time_s": 173.3527648448944,
+    "change": {
+      "target_update_interval": 250
+    },
+    "kept": true
+  },
+  {
+    "name": "exp2_learning_rate_6.3e-4",
+    "kwargs": {
+      "learning_rate": 0.00063,
+      "buffer_size": 1000000,
+      "learning_starts": 100,
+      "batch_size": 32,
+      "tau": 1.0,
+      "gamma": 0.99,
+      "train_freq": 4,
+      "gradient_steps": 1,
+      "target_update_interval": 250,
+      "exploration_fraction": 0.1,
+      "exploration_initial_eps": 1.0,
+      "exploration_final_eps": 0.05,
+      "policy_kwargs": null
+    },
+    "total_timesteps": 150000,
+    "n_eval_episodes": 20,
+    "mean_reward": -49.14515600000001,
+    "std_reward": 64.20342885751087,
+    "train_time_s": 170.83469557762146,
+    "change": {
+      "learning_rate": 0.00063
+    },
+    "kept": false
+  },
+  {
+    "name": "exp3_batch_size_128",
+    "kwargs": {
+      "learning_rate": 0.0001,
+      "buffer_size": 1000000,
+      "learning_starts": 100,
+      "batch_size": 128,
+      "tau": 1.0,
+      "gamma": 0.99,
+      "train_freq": 4,
+      "gradient_steps": 1,
+      "target_update_interval": 250,
+      "exploration_fraction": 0.1,
+      "exploration_initial_eps": 1.0,
+      "exploration_final_eps": 0.05,
+      "policy_kwargs": null
+    },
+    "total_timesteps": 150000,
+    "n_eval_episodes": 20,
+    "mean_reward": 0.6269229999999993,
+    "std_reward": 87.75827775796431,
+    "train_time_s": 165.79390668869019,
+    "change": {
+      "batch_size": 128
+    },
+    "kept": false
+  },
+  {
+    "name": "exp4_net_arch_256_256",
+    "kwargs": {
+      "learning_rate": 0.0001,
+      "buffer_size": 1000000,
+      "learning_starts": 100,
+      "batch_size": 32,
+      "tau": 1.0,
+      "gamma": 0.99,
+      "train_freq": 4,
+      "gradient_steps": 1,
+      "target_update_interval": 250,
+      "exploration_fraction": 0.1,
+      "exploration_initial_eps": 1.0,
+      "exploration_final_eps": 0.05,
+      "policy_kwargs": "{'net_arch': [256, 256]}"
+    },
+    "total_timesteps": 150000,
+    "n_eval_episodes": 20,
+    "mean_reward": -19.17103015,
+    "std_reward": 22.72139669461975,
+    "train_time_s": 168.15258955955505,
+    "change": {
+      "policy_kwargs": {
+        "net_arch": [
+          256,
+          256
+        ]
+      }
+    },
+    "kept": false
+  },
+  {
+    "name": "exp5_exploration_0.12_0.1",
+    "kwargs": {
+      "learning_rate": 0.0001,
+      "buffer_size": 1000000,
+      "learning_starts": 100,
+      "batch_size": 32,
+      "tau": 1.0,
+      "gamma": 0.99,
+      "train_freq": 4,
+      "gradient_steps": 1,
+      "target_update_interval": 250,
+      "exploration_fraction": 0.12,
+      "exploration_initial_eps": 1.0,
+      "exploration_final_eps": 0.1,
+      "policy_kwargs": null
+    },
+    "total_timesteps": 150000,
+    "n_eval_episodes": 20,
+    "mean_reward": -141.51186335000003,
+    "std_reward": 49.52485884558974,
+    "train_time_s": 132.82368326187134,
+    "change": {
+      "exploration_fraction": 0.12,
+      "exploration_final_eps": 0.1
+    },
+    "kept": false
+  },
+  {
+    "name": "final_tuned_model",
+    "kwargs": {
+      "learning_rate": 0.0001,
+      "buffer_size": 1000000,
+      "learning_starts": 100,
+      "batch_size": 32,
+      "tau": 1.0,
+      "gamma": 0.99,
+      "train_freq": 4,
+      "gradient_steps": 1,
+      "target_update_interval": 250,
+      "exploration_fraction": 0.1,
+      "exploration_initial_eps": 1.0,
+      "exploration_final_eps": 0.05,
+      "policy_kwargs": null
+    },
+    "total_timesteps": 400000,
+    "n_eval_episodes": 100,
+    "mean_reward": -55.751253559999995,
+    "std_reward": 28.34539640025578,
+    "train_time_s": 354.21738958358765,
+    "change": "combined best hyperparameters, longer training budget",
+    "kept": true
+  },
+  {
+    "name": "exp6_gradient_steps_-1",
+    "kwargs": {
+      "learning_rate": 0.0001,
+      "buffer_size": 1000000,
+      "learning_starts": 100,
+      "batch_size": 32,
+      "tau": 1.0,
+      "gamma": 0.99,
+      "train_freq": 4,
+      "gradient_steps": -1,
+      "target_update_interval": 250,
+      "exploration_fraction": 0.1,
+      "exploration_initial_eps": 1.0,
+      "exploration_final_eps": 0.05,
+      "policy_kwargs": null
+    },
+    "total_timesteps": 150000,
+    "n_eval_episodes": 20,
+    "mean_reward": 46.0257786,
+    "std_reward": 119.36917648803083,
+    "train_time_s": 384.4777603149414,
+    "change": {
+      "gradient_steps": -1
+    },
+    "kept": null
+  },
+  {
+    "name": "exp7_combined_config_300k",
+    "kwargs": {
+      "learning_rate": 0.00063,
+      "buffer_size": 50000,
+      "learning_starts": 0,
+      "batch_size": 128,
+      "tau": 1.0,
+      "gamma": 0.99,
+      "train_freq": 4,
+      "gradient_steps": -1,
+      "target_update_interval": 250,
+      "exploration_fraction": 0.12,
+      "exploration_initial_eps": 1.0,
+      "exploration_final_eps": 0.1,
+      "policy_kwargs": "{'net_arch': [256, 256]}"
+    },
+    "total_timesteps": 300000,
+    "n_eval_episodes": 30,
+    "mean_reward": 24.944578900000007,
+    "std_reward": 196.8309096076559,
+    "train_time_s": 1104.9220929145813,
+    "change": "combined: lr, buffer_size, learning_starts, batch_size, gradient_steps, target_update_interval, exploration, net_arch",
+    "kept": null
+  },
+  {
+    "name": "final_tuned_model_v2",
+    "kwargs": {
+      "learning_rate": 0.00063,
+      "buffer_size": 50000,
+      "learning_starts": 0,
+      "batch_size": 128,
+      "tau": 1.0,
+      "gamma": 0.99,
+      "train_freq": 4,
+      "gradient_steps": -1,
+      "target_update_interval": 250,
+      "exploration_fraction": 0.12,
+      "exploration_initial_eps": 1.0,
+      "exploration_final_eps": 0.1,
+      "policy_kwargs": "{'net_arch': [256, 256]}"
+    },
+    "total_timesteps": 600000,
+    "n_eval_episodes": 100,
+    "mean_reward": 92.99297622999998,
+    "std_reward": 163.5902639957627,
+    "train_time_s": 2246.5450723171234,
+    "change": "combined config, extended training budget for final validation",
+    "kept": true
+  },
+  {
+    "name": "final_best_checkpoint_via_evalcallback",
+    "kwargs": {
+      "learning_rate": 0.00063,
+      "buffer_size": 50000,
+      "learning_starts": 0,
+      "batch_size": 128,
+      "tau": 1.0,
+      "gamma": 0.99,
+      "train_freq": 4,
+      "gradient_steps": -1,
+      "target_update_interval": 250,
+      "exploration_fraction": 0.12,
+      "exploration_initial_eps": 1.0,
+      "exploration_final_eps": 0.1,
+      "policy_kwargs": "{'net_arch': [256, 256]}"
+    },
+    "total_timesteps_budget": 800000,
+    "actual_timesteps_trained": 400000,
+    "n_eval_episodes": 100,
+    "mean_reward": 240.79364237000001,
+    "std_reward": 98.17947387407038,
+    "train_time_s": 2293.375469684601,
+    "change": "EvalCallback periodic evaluation (every 10k steps, 20 eps) + StopTrainingOnRewardThreshold(230), best checkpoint kept",
+    "kept": true
+  }
+]
