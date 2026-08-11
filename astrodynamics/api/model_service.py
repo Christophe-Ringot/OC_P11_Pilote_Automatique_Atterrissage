@@ -7,11 +7,11 @@ import gymnasium as gym
 import numpy as np
 import torch as th
 from PIL import Image
-from stable_baselines3 import DQN
+from stable_baselines3 import PPO
 
 from api.storage import GIFS_DIR
 
-MODEL_PATH = Path(__file__).parent.parent / "models" / "dqn_lunarlander_tuned_final.zip"
+MODEL_PATH = Path(__file__).parent.parent / "models" / "ppo_lunarlander_tuned_final.zip"
 ENV_ID = "LunarLander-v3"
 
 ACTION_NAMES = {
@@ -24,15 +24,15 @@ ACTION_NAMES = {
 FRAME_STRIDE = 4 
 FRAME_SCALE = 0.5 
 
-_model: DQN | None = None
+_model: PPO | None = None
 
 
-def load_model() -> DQN:
+def load_model() -> PPO:
     global _model
     if _model is None:
         if not MODEL_PATH.exists():
             raise FileNotFoundError(f"Modèle introuvable : {MODEL_PATH}")
-        _model = DQN.load(MODEL_PATH)
+        _model = PPO.load(MODEL_PATH)
     return _model
 
 
@@ -45,10 +45,11 @@ def predict_action(observation: list[float]) -> tuple[int, list[float]]:
 
     obs_tensor, _ = model.policy.obs_to_tensor(obs)
     with th.no_grad():
-        q_values = model.policy.q_net(obs_tensor)
-    q_values = q_values.squeeze(0).tolist()
+        distribution = model.policy.get_distribution(obs_tensor)
+        action_probs = distribution.distribution.probs
+    action_probs = action_probs.squeeze(0).tolist()
 
-    return action, q_values
+    return action, action_probs
 
 
 @dataclass

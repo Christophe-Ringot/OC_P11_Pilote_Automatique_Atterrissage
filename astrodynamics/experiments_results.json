@@ -292,5 +292,172 @@
     "train_time_s": 2293.375469684601,
     "change": "EvalCallback periodic evaluation (every 10k steps, 20 eps) + StopTrainingOnRewardThreshold(230), best checkpoint kept",
     "kept": true
+  },
+  {
+    "name": "ppo_exp0_control_150k_steps",
+    "kwargs": {
+      "learning_rate": 0.0003,
+      "n_steps": 2048,
+      "batch_size": 64,
+      "n_epochs": 10,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "policy_kwargs": null
+    },
+    "total_timesteps": 150000,
+    "n_eval_episodes": 20,
+    "mean_reward": -56.22,
+    "std_reward": 23.56,
+    "train_time_s": 243.7,
+    "change": {},
+    "kept": true
+  },
+  {
+    "name": "ppo_exp1_gamma_0.999_gae_0.98",
+    "kwargs": {
+      "learning_rate": 0.0003,
+      "n_steps": 2048,
+      "batch_size": 64,
+      "n_epochs": 10,
+      "gamma": 0.999,
+      "gae_lambda": 0.98,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "policy_kwargs": null
+    },
+    "total_timesteps": 150000,
+    "n_eval_episodes": 20,
+    "mean_reward": 53.57,
+    "std_reward": 82.58,
+    "train_time_s": 242.2,
+    "change": {
+      "gamma": 0.999,
+      "gae_lambda": 0.98
+    },
+    "kept": true
+  },
+  {
+    "name": "ppo_exp2_net_arch_256_256",
+    "kwargs": {
+      "learning_rate": 0.0003,
+      "n_steps": 2048,
+      "batch_size": 64,
+      "n_epochs": 10,
+      "gamma": 0.999,
+      "gae_lambda": 0.98,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "policy_kwargs": "{'net_arch': [256, 256]}"
+    },
+    "total_timesteps": 150000,
+    "n_eval_episodes": 20,
+    "mean_reward": 217.27,
+    "std_reward": 57.58,
+    "train_time_s": 291.8,
+    "change": {
+      "policy_kwargs": {
+        "net_arch": [256, 256]
+      }
+    },
+    "kept": true
+  },
+  {
+    "name": "ppo_exp3_n_steps_1024_n_epochs_4",
+    "kwargs": {
+      "learning_rate": 0.0003,
+      "n_steps": 1024,
+      "batch_size": 64,
+      "n_epochs": 4,
+      "gamma": 0.999,
+      "gae_lambda": 0.98,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "policy_kwargs": "{'net_arch': [256, 256]}"
+    },
+    "total_timesteps": 150000,
+    "n_eval_episodes": 20,
+    "mean_reward": -473.86,
+    "std_reward": 51.3,
+    "train_time_s": 203.0,
+    "change": {
+      "n_steps": 1024,
+      "n_epochs": 4
+    },
+    "kept": false
+  },
+  {
+    "name": "ppo_exp4_ent_coef_0.01",
+    "kwargs": {
+      "learning_rate": 0.0003,
+      "n_steps": 2048,
+      "batch_size": 64,
+      "n_epochs": 10,
+      "gamma": 0.999,
+      "gae_lambda": 0.98,
+      "clip_range": 0.2,
+      "ent_coef": 0.01,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "policy_kwargs": "{'net_arch': [256, 256]}"
+    },
+    "total_timesteps": 150000,
+    "n_eval_episodes": 20,
+    "mean_reward": 256.02,
+    "std_reward": 19.13,
+    "train_time_s": 251.0,
+    "change": {
+      "ent_coef": 0.01
+    },
+    "kept": true
+  },
+  {
+    "name": "ppo_final_best_checkpoint_via_evalcallback",
+    "kwargs": {
+      "learning_rate": 0.0003,
+      "n_steps": 2048,
+      "batch_size": 64,
+      "n_epochs": 10,
+      "gamma": 0.999,
+      "gae_lambda": 0.98,
+      "clip_range": 0.2,
+      "ent_coef": 0.01,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "policy_kwargs": "{'net_arch': [256, 256]}"
+    },
+    "total_timesteps_budget": 800000,
+    "actual_timesteps_trained": 110000,
+    "n_eval_episodes": 100,
+    "mean_reward": 241.08,
+    "std_reward": 36.93,
+    "train_time_s": 250.8,
+    "change": "EvalCallback periodic evaluation (every 10k steps, 20 eps) + StopTrainingOnRewardThreshold(230), best checkpoint kept",
+    "kept": true
+  },
+  {
+    "name": "final_comparison_dqn_vs_ppo_100ep_fresh_eval",
+    "n_eval_episodes": 100,
+    "dqn": {
+      "mean_reward": 200.37,
+      "std_reward": 109.36,
+      "success_rate_pct": 70.0
+    },
+    "ppo": {
+      "mean_reward": 230.24,
+      "std_reward": 55.62,
+      "success_rate_pct": 93.0
+    },
+    "change": "Re-evaluation identique (100 episodes, deterministic, env frais) des deux checkpoints finaux pour comparaison directe",
+    "kept": "ppo retained as final algorithm for the API"
   }
 ]

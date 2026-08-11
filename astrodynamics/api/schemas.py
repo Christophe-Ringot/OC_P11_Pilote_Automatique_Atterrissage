@@ -8,7 +8,7 @@ class PlayRequest(BaseModel):
 class PlayResponse(BaseModel):
     action: int
     action_name: str
-    q_values: list[float]
+    action_probabilities: list[float]
 
 
 class EpisodeRequest(BaseModel):

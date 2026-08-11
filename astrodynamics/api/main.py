@@ -29,7 +29,10 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Eagle-1 LunarLander API",
-    description="Sert l'agent DQN entraîné (étape 2) : inférence, parties jouées, évaluation, statistiques.",
+    description=(
+        "Sert l'agent PPO entraîné (étape 2, retenu après comparaison avec DQN) : "
+        "inférence, parties jouées, évaluation, statistiques."
+    ),
     lifespan=lifespan,
 )
 
@@ -45,8 +48,12 @@ def health():
 
 @app.post("/play", response_model=PlayResponse)
 def play(request: PlayRequest):
-    action, q_values = model_service.predict_action(request.observation)
-    return PlayResponse(action=action, action_name=model_service.ACTION_NAMES[action], q_values=q_values)
+    action, action_probabilities = model_service.predict_action(request.observation)
+    return PlayResponse(
+        action=action,
+        action_name=model_service.ACTION_NAMES[action],
+        action_probabilities=action_probabilities,
+    )
 
 
 @app.post("/episodes", response_model=EpisodeResponse)

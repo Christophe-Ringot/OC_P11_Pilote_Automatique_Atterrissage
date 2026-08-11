@@ -3,3 +3,8 @@ uvicorn[standard]
 streamlit
 pillow
 requests
+gymnasium[box2d]
+stable-baselines3
+torch
+numpy
+matplotlib
