@@ -133,8 +133,8 @@ L'interface ne contient aucune logique d'IA : elle affiche ce que l'API lui renv
 Prérequis : Python 3.11.
 
 ```bash
-git clone https://github.com/Christophe-Ringot/OC_P11.git
-cd OC_P11/astrodynamics
+git clone https://github.com/Christophe-Ringot/OC_P11_Pilote_Automatique_Atterrissage.git
+cd OC_P11_Pilote_Automatique_Atterrissage/astrodynamics
 
 python -m venv .venv
 .venv\Scripts\activate          # Linux / macOS : source .venv/bin/activate
